@@ -1,0 +1,98 @@
+PREDICCION DE GANADORES - CUARTOS DE FINAL MUNDIAL FIFA 2026
+Fecha de elaboracion: 08 de julio de 2026
+
+1. Objetivo
+
+El objetivo de este archivo es presentar los equipos con mayor probabilidad de avanzar desde cuartos de final hacia semifinales, y la posterior proyeccion de finalistas a partir de los semifinalistas estimados. La prediccion se obtuvo mediante un modelo supervisado basado en regresion de Poisson, probabilidades de marcador y simulacion Monte Carlo.
+
+2. Fixture utilizado para cuartos de final
+
+El fixture de cuartos considerado en el modelo fue:
+
+- France vs Morocco
+- Spain vs Belgium
+- Norway vs England
+- Argentina vs Switzerland
+
+Estos cruces corresponden a la fase de cuartos de final del Mundial FIFA 2026. El fixture se incorporo como nueva base de prediccion en el archivo dataset_cuartos_2026_para_predecir.csv.
+
+3. Ganadores estimados de cuartos de final
+
+1. France vs Morocco
+   - Marcador estimado: 1 - 0
+   - Clasificado estimado a semifinales: France
+   - Probabilidad de clasificación France: 66.77%
+   - Probabilidad de clasificación Morocco: 33.23%
+   - Probabilidad de victoria en 90 minutos France: 54.58%
+   - Probabilidad de empate en 90 minutos: 24.37%
+   - Probabilidad de victoria en 90 minutos Morocco: 21.05%
+
+2. Spain vs Belgium
+   - Marcador estimado: 1 - 0
+   - Clasificado estimado a semifinales: Spain
+   - Probabilidad de clasificación Spain: 73.21%
+   - Probabilidad de clasificación Belgium: 26.79%
+   - Probabilidad de victoria en 90 minutos Spain: 62.34%
+   - Probabilidad de empate en 90 minutos: 21.74%
+   - Probabilidad de victoria en 90 minutos Belgium: 15.92%
+
+3. Norway vs England
+   - Marcador estimado: 1 - 1
+   - Clasificado estimado a semifinales: England
+   - Probabilidad de clasificación Norway: 44.05%
+   - Probabilidad de clasificación England: 55.95%
+   - Probabilidad de victoria en 90 minutos Norway: 30.57%
+   - Probabilidad de empate en 90 minutos: 26.95%
+   - Probabilidad de victoria en 90 minutos England: 42.48%
+
+4. Argentina vs Switzerland
+   - Marcador estimado: 1 - 0
+   - Clasificado estimado a semifinales: Argentina
+   - Probabilidad de clasificación Argentina: 71.62%
+   - Probabilidad de clasificación Switzerland: 28.39%
+   - Probabilidad de victoria en 90 minutos Argentina: 60.38%
+   - Probabilidad de empate en 90 minutos: 22.47%
+   - Probabilidad de victoria en 90 minutos Switzerland: 17.15%
+
+4. Semifinalistas estimados
+
+De acuerdo con las probabilidades finales de clasificacion, los semifinalistas proyectados son:
+
+- France
+- Spain
+- England
+- Argentina
+
+5. Proyeccion de finalistas
+
+A partir de los semifinalistas estimados, se proyecto la siguiente ruta de semifinales:
+
+1. France vs Spain
+   - Marcador estimado: 1 - 1
+   - Finalista estimado: Spain
+   - Probabilidad de clasificación France: 45.51%
+   - Probabilidad de clasificación Spain: 54.50%
+
+2. England vs Argentina
+   - Marcador estimado: 1 - 1
+   - Finalista estimado: Argentina
+   - Probabilidad de clasificación England: 45.62%
+   - Probabilidad de clasificación Argentina: 54.38%
+6. Finalistas estimados
+
+Segun la proyeccion realizada desde cuartos de final, los finalistas estimados son:
+
+- Spain
+- Argentina
+
+7. Interpretacion academica
+
+El modelo no asume que el marcador estimado sea el unico resultado posible. Primero estima los goles esperados de cada seleccion mediante regresion de Poisson. Luego calcula probabilidades de victoria, empate y derrota en 90 minutos. Como las fases eliminatorias no admiten empate final, la probabilidad de empate se distribuye entre ambos equipos para estimar la probabilidad final de clasificacion.
+
+Por esa razon, en partidos con marcador estimado empatado, como Norway vs England o las semifinales proyectadas, el modelo aun puede asignar un clasificado con base en la probabilidad total de avance.
+
+8. Fuentes de referencia del fixture
+
+- FIFA, calendario oficial y resultados del Mundial FIFA 2026.
+- Al Jazeera, reporte actualizado de clasificados y calendario de cuartos de final del Mundial 2026.
+- Economic Times, listado de cruces confirmados de cuartos de final del Mundial 2026.

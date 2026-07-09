@@ -1,0 +1,102 @@
+MODELOS USADOS Y ECUACIONES MATEMATICAS
+Prediccion de cuartos de final - Mundial FIFA 2026
+Fecha de elaboracion: 08 de julio de 2026
+
+1. Enfoque metodologico
+
+El proyecto utiliza aprendizaje supervisado para estimar resultados de partidos de futbol. La variable objetivo principal es la cantidad de goles anotados por cada equipo. Debido a que los goles son una variable de conteo discreta y no negativa, el modelo principal seleccionado fue la regresion de Poisson.
+
+Adicionalmente, se emplea simulacion Monte Carlo para obtener probabilidades empiricas de victoria, empate y derrota. Como modelo complementario se utiliza regresion logistica multinomial para clasificar el resultado del partido en tres categorias: victoria local, empate o victoria visitante.
+
+2. Modelo principal: Regresion de Poisson
+
+La distribucion de Poisson permite modelar la probabilidad de observar k goles cuando la media esperada de goles es lambda:
+
+P(X = k) = (e^(-lambda) * lambda^k) / k!
+
+Donde:
+
+- X representa la cantidad de goles.
+- k representa un numero especifico de goles: 0, 1, 2, 3, etc.
+- lambda representa los goles esperados del equipo.
+- e es la constante de Euler.
+- k! es el factorial de k.
+
+En la regresion de Poisson, lambda se estima a partir de variables predictoras del partido. La funcion de enlace utilizada es logaritmica:
+
+log(lambda_i) = beta_0 + beta_1*x_i1 + beta_2*x_i2 + ... + beta_p*x_ip
+
+Forma equivalente:
+
+lambda_i = exp(beta_0 + beta_1*x_i1 + beta_2*x_i2 + ... + beta_p*x_ip)
+
+3. Aplicacion al futbol
+
+Se entrenan dos modelos de Poisson:
+
+- Modelo para goles del equipo local: lambda_home
+- Modelo para goles del equipo visitante: lambda_away
+
+Cada partido se representa mediante variables historicas y comparativas, tales como ranking, rating, forma reciente, diferencia de rendimiento ofensivo, rendimiento defensivo y dias desde el ultimo partido.
+
+4. Probabilidad de marcador
+
+Para cada partido se calcula la probabilidad conjunta de cada marcador posible. Si H representa los goles del equipo local y A los goles del equipo visitante, la probabilidad del marcador h-a se calcula como:
+
+P(H = h, A = a) = P(H = h) * P(A = a)
+
+El marcador estimado corresponde al par (h, a) con mayor probabilidad conjunta.
+
+5. Probabilidades de resultado
+
+A partir de la matriz de probabilidades de marcadores se obtienen:
+
+P(victoria local) = suma de P(H = h, A = a), para todo h > a
+
+P(empate) = suma de P(H = h, A = a), para todo h = a
+
+P(victoria visitante) = suma de P(H = h, A = a), para todo h < a
+
+6. Simulacion Monte Carlo
+
+Para reforzar la estimacion probabilistica, se simulan 10 000 partidos por cruce:
+
+H_s ~ Poisson(lambda_home)
+A_s ~ Poisson(lambda_away)
+
+Con esas simulaciones se estiman las frecuencias relativas de victoria local, empate y victoria visitante.
+
+7. Clasificacion en eliminatorias
+
+En cuartos de final y semifinales no existe empate final. Por ello, la probabilidad de empate en 90 minutos se reparte entre ambos equipos para obtener la probabilidad final de avanzar:
+
+P(clasifica local) = P(victoria local) + P(empate) / 2
+
+P(clasifica visitante) = P(victoria visitante) + P(empate) / 2
+
+El equipo con mayor probabilidad final de clasificacion es seleccionado como candidato a avanzar.
+
+8. Modelo complementario: Regresion logistica multinomial
+
+La regresion logistica multinomial se utiliza para contrastar la clasificacion del resultado del partido en tres clases:
+
+- home_win
+- draw
+- away_win
+
+Este modelo no reemplaza la regresion de Poisson, sino que funciona como una referencia comparativa para evaluar el comportamiento de un modelo de clasificacion directa.
+
+9. Metricas obtenidas
+
+- Poisson home_score (home_score): MAE = 1.0124, RMSE = 1.3199
+- Poisson away_score (away_score): MAE = 0.8200, RMSE = 1.0856
+- Resultado derivado de Poisson (result): Accuracy = 0.5981, F1_macro = 0.4411, LogLoss = 0.8712
+- Regresión logística multinomial (result): Accuracy = 0.5731, F1_macro = 0.5205, LogLoss = 0.8881
+
+10. Interpretacion de las metricas
+
+Los modelos de Poisson se evaluan mediante MAE y RMSE porque predicen cantidades numericas de goles. El modelo derivado de Poisson se evalua tambien como clasificador del resultado del partido. La regresion logistica multinomial presenta una comparacion complementaria, pero el enfoque principal se mantiene en Poisson porque permite obtener goles esperados, marcadores probables y probabilidades de clasificacion.
+
+11. Justificacion del modelo
+
+La regresion de Poisson es adecuada porque los goles en futbol son eventos discretos de conteo. Su principal ventaja en este proyecto es que no solo predice una etiqueta de resultado, sino que permite estimar marcadores, probabilidades de marcador, probabilidades de victoria y candidatos a avanzar en fases eliminatorias.

@@ -1,0 +1,59 @@
+ENLACE DEL REPOSITORIO GITHUB
+Predicción de cuartos de final - Mundial FIFA 2026
+Fecha de elaboración: 08 de julio de 2026
+
+1. Repositorio del proyecto
+
+El proyecto se encuentra disponible en el siguiente repositorio de GitHub:
+
+https://github.com/Grimaldo-dev/MODELO-CUARTOS-DEL-MUNDIALV
+
+2. Enlace para clonar el repositorio
+
+https://github.com/Grimaldo-dev/MODELO-CUARTOS-DEL-MUNDIALV.git
+
+3. Contenido principal del repositorio
+
+El repositorio contiene los archivos necesarios para ejecutar y revisar el modelo predictivo:
+
+- README.md: descripción general del proyecto.
+- requirements.txt: librerías necesarias para la ejecución.
+- utils_modelo.py: funciones principales del modelo.
+- MODELO_COPA_2026_CUARTOS.ipynb: notebook de ejecución y explicación del modelo.
+- data/: bases de entrenamiento y fixture de cuartos de final.
+- outputs/: resultados generados por el modelo.
+- models/: modelos entrenados.
+- docs/: documentación metodológica, fórmulas y fuentes de datos.
+
+4. Archivos de datos principales
+
+- data/dataset_modelo_train_ready_1993.csv
+- data/dataset_cuartos_2026_para_predecir.csv
+- data/dataset_semifinales_estimado_para_predecir.csv
+
+5. Archivos de salida principales
+
+- outputs/prediccion_cuartos_a_semifinales.csv
+- outputs/semifinalistas_estimados_mundial_2026.csv
+- outputs/prediccion_semifinales_a_final.csv
+- outputs/finalistas_estimados_mundial_2026.csv
+- outputs/ruta_predicha_cuartos_a_final.csv
+
+6. Comandos de ejecución
+
+Para instalar dependencias:
+
+pip install -r requirements.txt
+
+Para ejecutar el flujo principal:
+
+python 01_construir_data_modelo.py
+python 02_entrenar_predecir_modelos.py
+python 09_actualizar_fixture_cuartos_modelo.py
+python 08_predecir_semifinalistas.py
+python 11_proyectar_finalistas.py
+python 10_ver_metricas_modelos.py
+
+7. Descripción breve para entrega
+
+Repositorio académico que implementa un modelo predictivo para los cuartos de final del Mundial FIFA 2026. El modelo utiliza regresión de Poisson para estimar goles esperados, simulación Monte Carlo para obtener probabilidades de resultado y un criterio de clasificación para proyectar semifinalistas y finalistas.

@@ -1,0 +1,70 @@
+SCORES Y MARCADORES ESTIMADOS
+Prediccion de cuartos de final y finalistas - Mundial FIFA 2026
+Fecha de elaboracion: 08 de julio de 2026
+
+1. Objetivo
+
+Este archivo presenta los scores o marcadores estimados por el modelo para los partidos de cuartos de final y para la proyeccion de semifinales. Cada marcador surge de la combinacion de goles esperados lambda_home y lambda_away, calculados mediante regresion de Poisson.
+
+2. Scores estimados de cuartos de final
+
+1. France 1 - 0 Morocco
+   lambda_home = 1.674
+   lambda_away = 0.925
+   Probabilidad del marcador estimado = 12.45%
+   Resultado estimado en 90 minutos = Gana France
+
+2. Spain 1 - 0 Belgium
+   lambda_home = 1.816
+   lambda_away = 0.812
+   Probabilidad del marcador estimado = 13.12%
+   Resultado estimado en 90 minutos = Gana Spain
+
+3. Norway 1 - 1 England
+   lambda_home = 1.141
+   lambda_away = 1.373
+   Probabilidad del marcador estimado = 12.68%
+   Resultado estimado en 90 minutos = Gana England
+
+4. Argentina 1 - 0 Switzerland
+   lambda_home = 1.797
+   lambda_away = 0.825
+   Probabilidad del marcador estimado = 13.05%
+   Resultado estimado en 90 minutos = Gana Argentina
+3. Scores estimados de semifinales proyectadas
+
+1. France 1 - 1 Spain
+   lambda_home = 1.107
+   lambda_away = 1.277
+   Probabilidad del marcador estimado = 13.03%
+   Resultado estimado en 90 minutos = Gana Spain
+
+2. England 1 - 1 Argentina
+   lambda_home = 1.190
+   lambda_away = 1.399
+   Probabilidad del marcador estimado = 12.50%
+   Resultado estimado en 90 minutos = Gana Argentina
+4. Ruta resumida desde cuartos hasta final
+
+- Cuartos de final: France vs Morocco | Score estimado: 1 - 0 | Clasificado: France
+- Cuartos de final: Spain vs Belgium | Score estimado: 1 - 0 | Clasificado: Spain
+- Cuartos de final: Norway vs England | Score estimado: 1 - 1 | Clasificado: England
+- Cuartos de final: Argentina vs Switzerland | Score estimado: 1 - 0 | Clasificado: Argentina
+- Semifinal: France vs Spain | Score estimado: 1 - 1 | Clasificado: Spain
+- Semifinal: England vs Argentina | Score estimado: 1 - 1 | Clasificado: Argentina
+
+5. Interpretacion de los scores
+
+El score estimado no es una afirmacion deterministica. Representa el marcador con mayor probabilidad conjunta dentro de la matriz de marcadores posibles calculada con la distribucion de Poisson. Por ejemplo, si el modelo estima lambda_home = 1.674 y lambda_away = 0.925, se calcula la probabilidad de 0, 1, 2, 3 o mas goles para cada equipo. Luego se combinan ambas distribuciones y se selecciona el marcador mas probable.
+
+En partidos donde el marcador estimado es 1 - 1, el modelo reconoce una alta probabilidad de equilibrio en tiempo reglamentario. Sin embargo, como la fase eliminatoria requiere un clasificado, la decision final se realiza mediante la probabilidad de clasificacion total.
+
+6. Formula usada para obtener el marcador
+
+P(H = h, A = a) = P(H = h) * P(A = a)
+
+El marcador estimado es:
+
+argmax P(H = h, A = a)
+
+Donde h y a representan los posibles goles del equipo local y visitante, respectivamente.
